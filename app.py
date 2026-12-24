@@ -8,6 +8,22 @@ from botocore.exceptions import ClientError, NoCredentialsError
 from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
+
+
+
+
+# ---------------- AWS CONNECTION ----------------
+REGION = os.environ.get("AWS_REGION", "eu-north-1")
+
+dynamodb = boto3.resource('dynamodb', region_name=REGION)
+sns = boto3.client('sns', region_name=REGION)
+
+users_table = dynamodb.Table('Traveluserid')
+data_table = dynamodb.Table('travelhistory')
+
+SNS_TOPIC_ARN = "arn:aws:sns:eu-north-1:095198404460:travelbooking:6bdbc7fe-a176-44a2-be46-00feaaa5e681
+"
+
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "travelbooking-dev-secret-key-change-in-prod")
 
