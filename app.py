@@ -21,7 +21,8 @@ sns = boto3.client('sns', region_name=REGION)
 users_table = dynamodb.Table('Traveluserid')
 data_table = dynamodb.Table('travelhistory')
 
-SNS_TOPIC_ARN = "arn:aws:sns:eu-north-1:095198404460:travelbooking:6bdbc7fe-a176-44a2-be46-00feaaa5e681
+SNS_TOPIC_ARN = "arn:aws:sns:eu-north-1:095198404460:travelbooking:6bdbc7fe-a176-44a2-be46-00feaaa5e681 sed -i 's/6bdbc7fe-a176-44a2-be46-00feaaa5e681$/6bdbc7fe-a176-44a2-be46-00feaaa5e681"/' app.py
+python3 app.py
 "
 
 app = Flask(__name__)
