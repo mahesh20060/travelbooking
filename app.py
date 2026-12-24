@@ -10,20 +10,12 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 
 
-
-
-# ---------------- AWS CONNECTION ----------------
-REGION = os.environ.get("AWS_REGION", "eu-north-1")
-
-dynamodb = boto3.resource('dynamodb', region_name=REGION)
-sns = boto3.client('sns', region_name=REGION)
-
-users_table = dynamodb.Table('Traveluserid')
-data_table = dynamodb.Table('travelhistory')
-
-SNS_TOPIC_ARN = "arn:aws:sns:eu-north-1:095198404460:travelbooking:6bdbc7fe-a176-44a2-be46-00feaaa5e681 sed -i 's/6bdbc7fe-a176-44a2-be46-00feaaa5e681$/6bdbc7fe-a176-44a2-be46-00feaaa5e681"/' app.py
+git checkout -- app.py
+export AWS_REGION="eu-north-1"
+export DYNAMODB_USERS_TABLE="Traveluserid"
+export DYNAMODB_BOOKINGS_TABLE="travelhistory"
+export SNS_TOPIC_ARN="arn:aws:sns:eu-north-1:095198404460:travelbooking:6bdbc7fe-a176-44a2-be46-00feaaa5e681"
 python3 app.py
-"
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "travelbooking-dev-secret-key-change-in-prod")
