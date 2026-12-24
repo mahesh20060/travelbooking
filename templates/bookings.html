@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings — TravelBooking</title>
+    <style>
+        :root { --primary: #2563eb; --secondary: #0f172a; --bg: #f8fafc; --border: #e2e8f0; --danger: #ef4444; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: #1e293b; }
+        nav { background: var(--secondary); color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: #fff; text-decoration: none; }
+        .logo span { color: #0ea5e9; }
+        .nav-links { display: flex; gap: 1.25rem; align-items: center; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 500; }
+        .container { max-width: 960px; margin: 2.5rem auto; padding: 0 1.25rem; }
+        h1 { margin-bottom: 1.5rem; }
+        .booking-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.35rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .status {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .status.CONFIRMED { background: #dcfce7; color: #166534; }
+        .status.CANCELLED { background: #fee2e2; color: #991b1b; }
+        .btn-cancel {
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-cancel:hover { background: #dc2626; }
+        .empty { text-align: center; padding: 3rem; background: #fff; border-radius: 12px; border: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/" class="logo">Travel<span>Booking</span></a>
+    <div class="nav-links">
+        <a href="/">Explore</a>
+        <a href="/bookings" style="color:#fff;">My Bookings</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Booking Summary &amp; History</h1>
+
+    {% if bookings %}
+        {% for b in bookings %}
+        <div class="booking-card" id="card-{{ b.booking_id }}">
+            <div>
+                <span class="status {{ b.status }}">{{ b.status }}</span>
+                <span style="color:#64748b; font-size:0.85rem; margin-left:0.5rem;">ID: {{ b.booking_id }}</span>
+                <h3 style="margin-top:0.4rem;">{{ b.title }} ({{ b.travel_type | upper }})</h3>
+                <p style="color:#64748b; font-size:0.95rem;">
+                    {{ b.details }} • Date: <strong>{{ b.travel_date }}</strong>
+                    {% if b.seat_number != 'N/A' %} • Seat: <strong>{{ b.seat_number }}</strong>{% endif %}
+                    • Guests: {{ b.guests }}
+                </p>
+            </div>
+            <div style="text-align:right;">
+                <div style="font-size:1.2rem; font-weight:700; color:var(--primary); margin-bottom:0.5rem;">
+                    ${{ b.total_price }}
+                </div>
+                {% if b.status == 'CONFIRMED' %}
+                    <button class="btn-cancel" onclick="cancelBooking('{{ b.booking_id }}')">Cancel Booking</button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            <h3>No bookings yet</h3>
+            <p style="color:#64748b; margin:0.5rem 0 1.25rem;">Start exploring buses, trains, flights, and hotels.</p>
+            <a href="/" style="background:var(--primary); color:#fff; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none; font-weight:600;">Browse Travel Options</a>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+    async function cancelBooking(bookingId) {
+        if (!confirm('Are you sure you want to cancel this booking?')) return;
+        const res = await fetch(`/api/cancel/${bookingId}`, { method: 'POST' });
+        const data = await res.json();
+        if (res.ok) {
+            alert(data.message);
+            window.location.reload();
+        } else {
+            alert(data.error || 'Failed to cancel booking.');
+        }
+    }
+</script>
+</body>
+</html>
